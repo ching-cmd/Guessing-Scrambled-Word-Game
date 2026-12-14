@@ -1,0 +1,106 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class GuessingGame {
+    public static void main(String[] args) {
+       Scanner scanner = new Scanner(System.in);
+       Random random = new Random();
+       
+        System.out.println("=======Guess Me,I'm Confused=======");
+        System.out.println("Scrabled Letter Game");
+        System.out.println("Category:");
+        System.out.println("1. Animal");
+        System.out.println("2. Fruits");
+        System.out.println("3. Country");
+        
+        System.out.println("Choose a Category: ");
+        int choiceCategory = scanner.nextInt();
+       
+       String[] categories = {"Animal", "Fruits", "Country"};
+       String[] word = {"Tiger", "Penguin", "Elephant", "Orange", "Pineapplw", "WaterMelon", "Philippines", "Japan", "Indonesia"};
+       String[] scrambled = {"geTir", "Pngeiun", "Epahletn", "Oagren", "Penippael", "WtareMolen", "Pihlpinsep", "Anjap", "Idennoasi"};
+       
+       int score =0;
+       
+        if (choiceCategory == 1) {
+
+            System.out.println("\nCategory: " + categories[0]);
+
+            for (int count = 0; count < 3; count++) {
+
+                int i = random.nextInt(3); // 0-2
+
+                System.out.println("\nScrambled Word: " + scrambled[i]);
+                System.out.print("Your Guess: ");
+                String guess = scanner.next();
+
+                if (guess.equalsIgnoreCase(word[i])) {
+                    System.out.println("Correct!");
+                    score++;
+                } else {
+                    System.out.println("Wrong!");
+                    System.out.println("Answer: " + word[i]);
+                }
+            }
+
+        } else if (choiceCategory == 2) {
+
+            System.out.println("\nCategory: " + categories[1]);
+
+            for (int count = 0; count < 3; count++) {
+
+                int i = random.nextInt(3) + 3; // 3-5
+
+                System.out.println("\nScrambled Word: " + scrambled[i]);
+                System.out.print("Your Guess: ");
+                String guess = scanner.next();
+
+                if (guess.equalsIgnoreCase(word[i])) {
+                    System.out.println("Correct!");
+                    score++;
+                } else {
+                    System.out.println("Wrong!");
+                    System.out.println("Answer: " + word[i]);
+                }
+            }
+
+        } else if (choiceCategory == 3) {
+
+            System.out.println("\nCategory: " + categories[2]);
+
+            for (int count = 0; count < 3; count++) {
+
+                int i = random.nextInt(3) + 6; // 6-8
+
+                System.out.println("\nScrambled Word: " + scrambled[i]);
+                System.out.print("Your Guess: ");
+                String guess = scanner.next();
+
+                if (guess.equalsIgnoreCase(word[i])) {
+                    System.out.println("Correct!");
+                    score++;
+                } else {
+                    System.out.println("Wrong!");
+                    System.out.println("Answer: " + word[i]);
+                }
+            }
+
+        } else {
+            System.out.println("Invalid Category!");
+        }
+
+        System.out.println("\n======== Game Over ========");
+        System.out.println("Your Score: " + score + "/3");
+
+        if (score == 3) {
+            System.out.println("Excellent!");
+        } else if (score == 2) {
+            System.out.println("Good Job!");
+        } else {
+            System.out.println("Try Again!");
+        }
+    
+        }
+    }
+    
+
